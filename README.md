@@ -110,7 +110,7 @@ photo, content_type = result.data, result.content_type  # bytes and "image/webp"
 
 ### Process a whole folder
 
-A failed image doesn't stop the others. Only a 401, a 402, or `DAILY_CAP_REACHED` stops the run.
+A failed image doesn't stop the others. Only a 401, 402, or 403, or `DAILY_CAP_REACHED` stops the run.
 
 ```python
 files = [path for path in Path("photos").iterdir() if path.is_file()]
@@ -290,7 +290,7 @@ client.optimize("photo.jpg", format="webp", idempotency_key="product-1042-main")
 ```
 
 - You pay only when an image gets smaller, is converted, or is resized. Failed images and returned originals are free.
-- `process_many` doesn't start new files after a 401, a 402, or `DAILY_CAP_REACHED`. The remaining files come back with the code `ABORTED_AFTER_FATAL` and aren't billed.
+- `process_many` doesn't start new files after a 401, 402, or 403, or `DAILY_CAP_REACHED`. The remaining files come back with the code `ABORTED_AFTER_FATAL` and aren't billed.
 
 ## Limits
 
@@ -306,7 +306,7 @@ iPhone photos of 12 or 24 megapixels fit. A 48-megapixel photo is too large and 
 
 ## Pricing
 
-From $2.95 per 1,000 images (graduated), and at least $5 per billing period. A payment card is required. Details on [shrinkee.com/pricing](https://shrinkee.com/pricing).
+From 2.95 USD per 1,000 images (graduated), and at least 5 USD per billing period. A payment card is required. Details on [shrinkee.com/pricing](https://shrinkee.com/pricing).
 
 ## Help
 

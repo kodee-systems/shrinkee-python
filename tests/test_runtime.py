@@ -91,8 +91,13 @@ class RunningLoopTests(_ApiTest):
     def test_a_keyboard_interrupt_in_the_callback_reaches_the_caller(self) -> None:
         client = ShrinkeeClient("test-key", base_url=self.api.url)
 
+        seen: list[FileResult] = []
+
+        # One Ctrl+C: of several interrupts only one can reach the caller, and asyncio logs the others.
         def interrupt(result: FileResult) -> None:
-            raise KeyboardInterrupt
+            seen.append(result)
+            if len(seen) == 1:
+                raise KeyboardInterrupt
 
         with self.assertRaises(KeyboardInterrupt):
             list(client.process_many([b"image"] * 3, on_result=interrupt))
